@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Polished</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SETTINGS</h1>
+            <div>
+                <button id="backBtn" class="back-btn" title="Back to main">←</button>
+                <button id="themeToggle" class="theme-toggle" title="Toggle dark/light mode">
+                    <span id="themeIcon">☀</span>
+                </button>
+            </div>
+        </div>
+        <div class="settings-content">
+            <div class="settings-section">
+                <div class="label">GROQ API KEY</div>
+                <input 
+                    type="password" 
+                    id="apiKeyInput" 
+                    placeholder="Enter your Groq API key..."
+                    class="settings-input"
+                >
+                <div class="settings-hint">Get your API key from https://console.groq.com/</div>
+            </div>
+            <div class="settings-section">
+                <div class="label">SYSTEM PROMPT</div>
+                <textarea 
+                    id="systemPromptInput" 
+                    placeholder="Enter system prompt..."
+                    rows="8"
+                    class="settings-textarea"
+                ></textarea>
+                <button id="resetPromptBtn" class="reset-btn">RESET TO DEFAULT</button>
+            </div>
+            <div class="settings-actions">
+                <button id="saveBtn" class="save-btn">SAVE</button>
+                <button id="cancelBtn" class="cancel-btn">CANCEL</button>
+            </div>
+        </div>
+    </div>
+    <script src="settings-renderer.js"></script>
+</body>
+</html>
+

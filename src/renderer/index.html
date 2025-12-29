@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polished</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>POLISHED</h1>
+            <div>
+                <button id="settingsBtn" class="settings-btn" title="Settings">⚙</button>
+                <button id="themeToggle" class="theme-toggle" title="Toggle dark/light mode">
+                    <span id="themeIcon">☀</span>
+                </button>
+            </div>
+        </div>
+        <div class="shortcut-hint">
+            <span class="shortcut-text">Press <kbd id="shortcutKeys">Ctrl+Alt+J</kbd> anywhere to correct clipboard text</span>
+        </div>
+        <div class="content-grid">
+            <div class="input-section">
+                <div class="label">INPUT</div>
+                <textarea 
+                    id="textInput" 
+                    placeholder="Enter text to correct..." 
+                    rows="10"
+                ></textarea>
+                <button id="correctBtn" class="correct-btn">
+                    <span id="btnText">CORRECT</span>
+                    <span id="loadingSpinner" class="spinner" style="display: none;">—</span>
+                </button>
+            </div>
+            <div class="output-section">
+                <div class="label">CORRECTED TEXT</div>
+                <textarea 
+                    id="outputText" 
+                    placeholder="Corrected text will appear here..." 
+                    rows="10"
+                    readonly
+                ></textarea>
+                <button id="copyOutputBtn" class="copy-btn">COPY</button>
+            </div>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>
+

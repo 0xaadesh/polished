@@ -1,0 +1,380 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Light mode */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --border-color: #000000;
+    --button-bg: #000000;
+    --button-text: #ffffff;
+    --button-hover: #333333;
+    --input-bg: #ffffff;
+    --output-bg: #f5f5f5;
+}
+
+[data-theme="dark"] {
+    /* Dark mode */
+    --bg-primary: #000000;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #999999;
+    --border-color: #ffffff;
+    --button-bg: #ffffff;
+    --button-text: #000000;
+    --button-hover: #cccccc;
+    --input-bg: #000000;
+    --output-bg: #1a1a1a;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    transition: background-color 0.3s, color 0.3s;
+    overflow: hidden;
+}
+
+.container {
+    background: var(--bg-primary);
+    border: 2px solid var(--border-color);
+    padding: 24px;
+    width: 100%;
+    max-width: 1200px;
+    height: calc(100vh - 32px);
+    max-height: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: background-color 0.3s, border-color 0.3s;
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.header > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.shortcut-hint {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.shortcut-text {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+}
+
+kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    margin: 0 2px;
+    font-size: 10px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: 1px solid var(--border-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.settings-btn,
+.back-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: 2px solid var(--border-color);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    padding: 0;
+}
+
+.settings-btn:hover,
+.back-btn:hover {
+    background: var(--button-hover);
+}
+
+h1 {
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+    transition: color 0.3s;
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: 2px solid var(--border-color);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    padding: 0;
+}
+
+.theme-toggle:hover {
+    background: var(--button-hover);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.input-section,
+.output-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+}
+
+.label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    transition: color 0.3s;
+}
+
+#textInput,
+#outputText {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    outline: none;
+    resize: none;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    flex: 1;
+    min-height: 0;
+}
+
+#textInput:focus {
+    border-color: var(--border-color);
+    background: var(--input-bg);
+}
+
+#outputText {
+    background: var(--output-bg);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+#outputText:focus {
+    background: var(--output-bg);
+}
+
+.correct-btn,
+.copy-btn {
+    padding: 12px 24px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: 2px solid var(--border-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    flex-shrink: 0;
+}
+
+.correct-btn:hover:not(:disabled) {
+    background: var(--button-hover);
+}
+
+.correct-btn:active:not(:disabled) {
+    background: var(--button-bg);
+}
+
+.correct-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.copy-btn {
+    width: 100%;
+}
+
+.copy-btn:hover {
+    background: var(--button-hover);
+}
+
+.copy-btn:active {
+    background: var(--button-bg);
+}
+
+.spinner {
+    display: inline-block;
+    animation: pulse 1.5s ease-in-out infinite;
+    font-weight: 700;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Settings page styles */
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-hint {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-style: italic;
+    transition: color 0.3s;
+}
+
+.settings-input,
+.settings-textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    outline: none;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.settings-textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.settings-input:focus,
+.settings-textarea:focus {
+    border-color: var(--border-color);
+    background: var(--input-bg);
+}
+
+.reset-btn,
+.save-btn,
+.cancel-btn {
+    padding: 12px 24px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: 2px solid var(--border-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.reset-btn {
+    width: auto;
+    align-self: flex-start;
+}
+
+.reset-btn:hover,
+.save-btn:hover {
+    background: var(--button-hover);
+}
+
+.cancel-btn {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.cancel-btn:hover {
+    background: var(--text-secondary);
+    color: var(--bg-primary);
+}
+
+.settings-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 2px solid var(--border-color);
+}
+
+.save-btn {
+    min-width: 120px;
+}
+
+.cancel-btn {
+    min-width: 120px;
+}
+
+/* Remove all rounded corners for Swiss design */
+* {
+    border-radius: 0 !important;
+}
